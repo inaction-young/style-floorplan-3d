@@ -4,6 +4,8 @@
 
 A pure front-end tool for interior design on a floor plan: place furniture, remove or modify walls, and take measurements on a 2D plan, then switch to a Three.js 3D scene with one click — view it from above or walk through it in first person. The whole app is a single `index.html`: no build step, just open it.
 
+The built-in floor plan is the **Yinshan 143 (4BR · 2 living · 2 bath) empty skeleton** (no default furniture). See `2026-12-10-floorplan-3d-143户型骨架-设计.md` for layout swap and sizing conventions.
+
 ## Features
 
 **2D Floor Plan**
