@@ -50,6 +50,11 @@ const EXPECT = [
   ['卧室', 'foldscreen', '折扇屏风', 1800, 400],
   ['卧室', 'panelscreen', '板式隔断', 1600, 200],
   ['卧室', 'halfpartition', '半高隔断柜', 1600, 400],
+  ['客厅', 'longcase', '条案', 1600, 400],
+  ['客厅', 'thickrug', '厚织毯', 2400, 1700],
+  ['阳台', 'floorcushion', '茶角坐垫', 700, 700],
+  ['餐厨', 'openshelf', '开放搁架', 900, 300],
+  ['卧室', 'bench', '床尾凳', 1200, 400],
 ];
 
 const EN = {
@@ -68,7 +73,29 @@ const EN = {
   '折扇屏风': 'Folding Screen',
   '板式隔断': 'Panel Divider',
   '半高隔断柜': 'Half Partition Cabinet',
+  '条案': 'Altar Table',
+  '厚织毯': 'Thick Rug',
+  '茶角坐垫': 'Floor Cushion',
+  '开放搁架': 'Open Shelf',
+  '床尾凳': 'Bench',
 };
+
+const SONG = new Set([
+  '#c4a574', '#a8845c', '#6b5340', '#e8dfd0', '#d9cbb8', '#f5f1ea',
+  '#cbb8a0', '#7a8f8a', '#4a5560', '#efe6d8', '#e2cfb4', '#c9a98a',
+  '#b7c4b0', '#e6ebee', '#c5c8cc', '#ffffff', '#1d1d1f', '#e9e5de',
+  '#e1e6ea', '#eef1f3', '#e4edf2', '#eef3f6', '#f4f4f2', '#dcdcdc',
+  '#cfc6b8', '#a9c39b', '#9dbb8c', '#3d3a34', '#e8d5b5', '#efe3d0',
+]);
+
+const COLOR_SPOT = [
+  ['客厅', 'sofa', '三人沙发'],
+  ['卧室', 'bed', '双人床 1.8m'],
+  ['客厅', 'longcase', '条案'],
+  ['客厅', 'thickrug', '厚织毯'],
+  ['书房 · 休闲', 'armchair', '阅读椅'],
+  ['客厅', 'floorlamp', '落地灯'],
+];
 
 for (const [cat, type, name, w, d] of EXPECT) {
   const group = LIB.find(c => c.cat === cat);
@@ -86,6 +113,14 @@ for (const [cat, type, name, w, d] of EXPECT) {
   else ok(`furnSVG ${type}`);
   if (modelAt < 0 || modelAt > modelDefault) fail(`buildFurniture 没有 ${type} 的分支`);
   else ok(`buildFurniture ${type}`);
+}
+
+for (const [cat, type, name] of COLOR_SPOT) {
+  const group = LIB.find(c => c.cat === cat);
+  const item = group?.items.find(it => it[0] === type && it[1] === name);
+  if (!item) fail(`色板抽查缺少 ${cat}/${name}`);
+  else if (!SONG.has(item[4].toLowerCase()) && !SONG.has(item[4])) fail(`${name} 默认色 ${item[4]} 不在宋式色板`);
+  else ok(`色板 ${name} ${item[4]}`);
 }
 
 for (const [zh, en] of Object.entries(EN)) {

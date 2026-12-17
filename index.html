@@ -378,6 +378,7 @@ const NAMES_EN = {
   '阳台':'Balcony', '上下铺':'Bunk Bed', '五斗柜':'Chest of Drawers', '脚凳':'Ottoman', '电竞桌':'Gaming Desk', '电竞椅':'Gaming Chair',
   '晾衣架':'Drying Rack', '油烟机':'Range Hood', '扫地机':'Robot Vacuum',
   '折扇屏风':'Folding Screen', '板式隔断':'Panel Divider', '半高隔断柜':'Half Partition Cabinet',
+  '条案':'Altar Table', '厚织毯':'Thick Rug', '茶角坐垫':'Floor Cushion', '开放搁架':'Open Shelf', '床尾凳':'Bench',
 };
 const nm = s => LANG === 'en' ? (NAMES_EN[s] ?? s) : LANG === 'zht' ? s2t(s) : s;
 // 静态文案：元素上写 data-en / data-en-title，中文原文首次切换时存进 dataset
@@ -588,40 +589,42 @@ const MATS = {
 // 家具库：[类型, 名称, 宽, 深, 颜色]
 const LIB = [
   {cat:'卧室', items:[
-    ['bed','双人床 1.8m',1800,2000,'#c9d6df'],['bed','双人床 1.5m',1500,2000,'#d8c7dc'],['bed','单人床',1200,2000,'#e8d5b5'],
-    ['crib','婴儿床',1250,700,'#efe3d0'],['nightstand','床头柜',450,400,'#e8dccb'],['wardrobe','衣柜',2000,600,'#efe6d8'],
-    ['wardrobe','小衣柜',1200,550,'#efe6d8'],['dresser','梳妆台',1000,450,'#efe6d8'],['desk','书桌',1200,600,'#e2cfb4'],
-    ['chair','椅子',450,480,'#cfc6b8'],['bookshelf','书架',800,300,'#e2cfb4'],['baycushion','飘窗垫',520,1800,'#e7dccd'],
-    ['bunk','上下铺',1200,2000,'#e8d5b5'],['chest','五斗柜',1000,480,'#efe6d8'],
-    ['foldscreen','折扇屏风',1800,400,'#c4a484'],['panelscreen','板式隔断',1600,200,'#d7c4a8'],
-    ['halfpartition','半高隔断柜',1600,400,'#b8956c']]},
+    ['bed','双人床 1.8m',1800,2000,'#e8dfd0'],['bed','双人床 1.5m',1500,2000,'#d9cbb8'],['bed','单人床',1200,2000,'#e8dfd0'],
+    ['crib','婴儿床',1250,700,'#efe6d8'],['nightstand','床头柜',450,400,'#c4a574'],['wardrobe','衣柜',2000,600,'#efe6d8'],
+    ['wardrobe','小衣柜',1200,550,'#efe6d8'],['dresser','梳妆台',1000,450,'#c4a574'],['desk','书桌',1200,600,'#a8845c'],
+    ['chair','椅子',450,480,'#cfc6b8'],['bookshelf','书架',800,300,'#a8845c'],['baycushion','飘窗垫',520,1800,'#e8dfd0'],
+    ['bunk','上下铺',1200,2000,'#e8dfd0'],['chest','五斗柜',1000,480,'#c4a574'],
+    ['foldscreen','折扇屏风',1800,400,'#c4a574'],['panelscreen','板式隔断',1600,200,'#e2cfb4'],
+    ['halfpartition','半高隔断柜',1600,400,'#a8845c'],['bench','床尾凳',1200,400,'#cbb8a0']]},
   {cat:'客厅', items:[
-    ['sofa','三人沙发',2400,900,'#b7c4b0'],['sofa','双人沙发',1700,880,'#c3cbd6'],['cornersofa','转角沙发',2800,1700,'#b7c4b0'],
-    ['armchair','单人沙发',850,850,'#d6b99a'],['beanbag','懒人沙发',800,800,'#e0b98f'],['coffeetable','茶几',1300,650,'#e8dccb'],
-    ['sidetable','边几',500,500,'#d9c3a3'],['tvstand','电视柜',2400,400,'#e2cfb4'],['rug','地毯',2400,1700,'#d9cbb8'],
-    ['shoecab','鞋柜',1000,350,'#efe6d8'],['shoecab','玄关柜',1400,380,'#e6dccc'],['floorlamp','落地灯',450,450,'#3d3a34'],
-    ['plant','绿植',500,500,'#a9c39b'],['plant','大绿植',700,700,'#9dbb8c'],['ottoman','脚凳',800,500,'#b7c4b0']]},
+    ['sofa','三人沙发',2400,900,'#e8dfd0'],['sofa','双人沙发',1700,880,'#d9cbb8'],['cornersofa','转角沙发',2800,1700,'#e8dfd0'],
+    ['armchair','单人沙发',850,850,'#d9cbb8'],['beanbag','懒人沙发',800,800,'#cbb8a0'],['coffeetable','茶几',1300,650,'#c4a574'],
+    ['sidetable','边几',500,500,'#a8845c'],['tvstand','电视柜',2400,400,'#a8845c'],['rug','地毯',2400,1700,'#d9cbb8'],
+    ['shoecab','鞋柜',1000,350,'#efe6d8'],['shoecab','玄关柜',1400,380,'#efe6d8'],['floorlamp','落地灯',450,450,'#6b5340'],
+    ['plant','绿植',500,500,'#7a8f8a'],['plant','大绿植',700,700,'#7a8f8a'],['ottoman','脚凳',800,500,'#cbb8a0'],
+    ['longcase','条案',1600,400,'#c4a574'],['thickrug','厚织毯',2400,1700,'#cbb8a0']]},
   {cat:'餐厨', items:[
-    ['table','餐桌',1400,800,'#e2cfb4'],['table','六人餐桌',1800,900,'#d8c2a2'],['roundtable','圆桌',1000,1000,'#e2cfb4'],
-    ['chair','餐椅',450,480,'#cfc6b8'],['island','岛台',1800,900,'#e9e5de'],['barstool','吧椅',420,420,'#6b5d4c'],
-    ['counter','橱柜台面',1600,600,'#e9e5de'],['stove','燃气灶',750,450,'#dcdcdc'],['ksink','水槽',800,450,'#e1e6ea'],
-    ['fridge','冰箱',700,700,'#dfe4e8'],['cabinet','餐边柜',1600,400,'#efe6d8']]},
+    ['table','餐桌',1400,800,'#c4a574'],['table','六人餐桌',1800,900,'#a8845c'],['roundtable','圆桌',1000,1000,'#c4a574'],
+    ['chair','餐椅',450,480,'#cfc6b8'],['island','岛台',1800,900,'#efe6d8'],['barstool','吧椅',420,420,'#6b5340'],
+    ['counter','橱柜台面',1600,600,'#efe6d8'],['stove','燃气灶',750,450,'#c5c8cc'],['ksink','水槽',800,450,'#e1e6ea'],
+    ['fridge','冰箱',700,700,'#f5f1ea'],['cabinet','餐边柜',1600,400,'#c4a574'],['openshelf','开放搁架',900,300,'#a8845c']]},
   {cat:'卫浴', items:[
-    ['toilet','马桶',400,700,'#ffffff'],['vanity','浴室柜',800,500,'#eef1f3'],['vanity','双盆浴室柜',1200,500,'#eef1f3'],
-    ['shower','淋浴房',900,900,'#e4edf2'],['bathtub','浴缸',1600,750,'#eef3f6'],['washer','洗衣机',600,600,'#e6ebee'],
-    ['waterheater','电热水器',800,450,'#f4f4f2'],['cabinet','储物柜',1000,400,'#efe6d8']]},
+    ['toilet','马桶',400,700,'#ffffff'],['vanity','浴室柜',800,500,'#efe6d8'],['vanity','双盆浴室柜',1200,500,'#efe6d8'],
+    ['shower','淋浴房',900,900,'#e4edf2'],['bathtub','浴缸',1600,750,'#f5f1ea'],['washer','洗衣机',600,600,'#e6ebee'],
+    ['waterheater','电热水器',800,450,'#f5f1ea'],['cabinet','储物柜',1000,400,'#c4a574']]},
   {cat:'家电', items:[
-    ['tv','65 寸电视',1450,80,'#1d1d1f'],['tv','55 寸电视',1230,80,'#1d1d1f'],['fridge','对开门冰箱',910,700,'#c9ced3'],
-    ['aircon','柜机空调',500,380,'#f6f7f8'],['acwall','挂机空调',900,250,'#f6f7f8'],['dishwasher','洗碗机',600,600,'#c9ced3'],
-    ['ovencol','蒸烤箱高柜',600,600,'#efe6d8'],['dryer','烘干机',600,600,'#e6ebee'],['purifier','空气净化器',400,300,'#f4f4f2'],
-    ['hood','油烟机',900,450,'#c5c8cc'],['robot','扫地机',350,350,'#f4f4f2']]},
+    ['tv','65 寸电视',1450,80,'#4a5560'],['tv','55 寸电视',1230,80,'#4a5560'],['fridge','对开门冰箱',910,700,'#f5f1ea'],
+    ['aircon','柜机空调',500,380,'#f5f1ea'],['acwall','挂机空调',900,250,'#f5f1ea'],['dishwasher','洗碗机',600,600,'#e6ebee'],
+    ['ovencol','蒸烤箱高柜',600,600,'#efe6d8'],['dryer','烘干机',600,600,'#e6ebee'],['purifier','空气净化器',400,300,'#f5f1ea'],
+    ['hood','油烟机',900,450,'#c5c8cc'],['robot','扫地机',350,350,'#f5f1ea']]},
   {cat:'书房 · 休闲', items:[
-    ['desk','长书桌',1600,700,'#d8c2a2'],['officechair','办公椅',620,620,'#4a4f55'],['bookshelf','大书架',1600,350,'#e2cfb4'],
-    ['piano','立式钢琴',1500,600,'#1f1d1b'],['treadmill','跑步机',800,1800,'#3a3a3c'],['armchair','阅读椅',750,800,'#c9a98a'],
-    ['gamingdesk','电竞桌',1400,700,'#3a3f46'],['gamingchair','电竞椅',680,680,'#2a2d31']]},
+    ['desk','长书桌',1600,700,'#a8845c'],['officechair','办公椅',620,620,'#cbb8a0'],['bookshelf','大书架',1600,350,'#a8845c'],
+    ['piano','立式钢琴',1500,600,'#6b5340'],['treadmill','跑步机',800,1800,'#4a5560'],['armchair','阅读椅',750,800,'#cbb8a0'],
+    ['gamingdesk','电竞桌',1400,700,'#a8845c'],['gamingchair','电竞椅',680,680,'#cbb8a0']]},
   {cat:'阳台', items:[
     ['dryingrack','晾衣架',1400,500,'#c5c8cc'],['laundrysink','洗衣池',700,500,'#e1e6ea'],
-    ['teatable','茶桌',900,500,'#e2cfb4'],['loungechair','休闲椅',700,800,'#c9a98a']]},
+    ['teatable','茶桌',900,500,'#c4a574'],['loungechair','休闲椅',700,800,'#cbb8a0'],
+    ['floorcushion','茶角坐垫',700,700,'#cbb8a0']]},
 ];
 const typeColor = t => { for (const c of LIB) for (const i of c.items) if (i[0]===t) return i[4]; return '#eee'; };
 
@@ -901,6 +904,23 @@ function furnSVG(t,w,d,c){
       for (let j = 1; j < rows; j++) s += ln(x + 16, y + d * .52 + (d * .48 - 16) * j / rows, x + w - 16, y + d * .52 + (d * .48 - 16) * j / rows, `stroke="${frame}" opacity=".45"`);
       return s;
     }
+    case 'longcase':
+      return rc(x, y, w, d, c, 'rx="8"') + rc(x + 40, y + 28, w - 80, d - 56, shade(c, 1.06), 'rx="4"') +
+        ln(x + 60, 0, x + w - 60, 0, 'opacity=".35"');
+    case 'thickrug':
+      return rc(x, y, w, d, c, 'rx="36" fill-opacity=".88"') +
+        rc(x + 70, y + 70, w - 140, d - 140, shade(c, .9), 'rx="28" fill-opacity=".7"') +
+        rc(x + 120, y + 120, w - 240, d - 240, 'none', 'rx="22" stroke-dasharray="4 4" opacity=".5"');
+    case 'floorcushion':
+      return rc(x + 20, y + 20, w - 40, d - 40, shade(c, .88), 'rx="90"') +
+        rc(x + 55, y + 55, w - 110, d - 110, c, 'rx="70"');
+    case 'openshelf': {
+      let s = rc(x, y, w, d, c, 'rx="6"');
+      for (let i = 1; i < 4; i++) s += ln(x + 20, y + d * i / 4, x + w - 20, y + d * i / 4, 'opacity=".55"');
+      return s + ln(x + w * .5, y + 16, x + w * .5, y + d - 16, 'opacity=".4"');
+    }
+    case 'bench':
+      return rc(x, y, w, d, shade(c, .9), 'rx="28"') + rc(x + 30, y + 24, w - 60, d - 48, c, 'rx="20"');
     default: return rc(x,y,w,d,c);
   }
 }
@@ -1996,32 +2016,34 @@ function buildFurniture(f){
   const g = new THREE.Group(), w = M(f.w), d = M(f.d), c = f.color || '#ddd', bz = -d/2, R = rng(Math.round(f.w*7 + f.d*13 + f.cx + f.cy));
   switch (f.type){
     case 'bed': {
-      const fr = woodM('#8d7258'), fab = fabric(c), fh = .3, mt = .22, top = fh + mt, n = Math.max(3, Math.round(w/.28)), sw = (w - .04)/n;
-      g.add(box(w - .12, .06, d - .14, '#4a3e33', 0, 0, .03), rbox(w, fh - .06, d - .08, fr, 0, .06, .04, .015));        // 内缩踢脚 + 床箱
-      g.add(rbox(w, 1.08, .06, fr, 0, 0, bz + .03, .012));                                                                 // 床头板
-      for (let i = 0; i < n; i++) g.add(rbox(sw - .006, .62, .06, fabric(darker(c, .8)), -w/2 + .02 + sw*(i + .5), .42, bz + .08, .025));   // 竖向软包
-      const md = d - .13, dd = md*.66, dz = d/2 - .015 - dd/2;
-      g.add(rbox(w - .06, mt, md, '#f6f3ee', 0, fh, bz + .11 + md/2, .07));                                              // 床垫
-      g.add(rbox(w + .02, .27, dd, fab, 0, top - .2, dz, .04), rbox(w + .024, .06, .22, fabric('#fbfaf7'), 0, top + .025, dz - dd/2 + .11, .025));   // 被子 + 翻边
-      g.add(rbox(w + .05, .285, .42, fabric(darker(c, .62)), 0, top - .205, d/2 - .35, .03));                               // 床尾巾
+      const fr = woodM('#a8845c'), fab = fabric(c), fh = .28, mt = .2, top = fh + mt;
+      g.add(box(w - .14, .05, d - .16, '#6b5340', 0, 0, .03), rbox(w, fh - .05, d - .1, fr, 0, .05, .04, .01));
+      // 宋式矮木床头：横板 + 细腰线，无竖向软包
+      g.add(rbox(w, .72, .05, fr, 0, 0, bz + .025, .008));
+      g.add(box(w - .08, .018, .02, woodM('#6b5340'), 0, .28, bz + .055));
+      g.add(box(w - .08, .018, .02, woodM('#6b5340'), 0, .48, bz + .055));
+      const md = d - .14, dd = md*.66, dz = d/2 - .015 - dd/2;
+      g.add(rbox(w - .06, mt, md, '#f5f1ea', 0, fh, bz + .12 + md/2, .06));
+      g.add(rbox(w + .02, .24, dd, fab, 0, top - .18, dz, .035), rbox(w + .02, .05, .2, fabric('#fbfaf7'), 0, top + .02, dz - dd/2 + .1, .02));
+      g.add(rbox(w + .04, .22, .36, fabric(darker(c, .7)), 0, top - .18, d/2 - .32, .025));
       const np = w >= 1.3 ? 2 : 1, pw = (w - .16 - (np-1)*.06)/np;
       for (let i = 0; i < np; i++){
         const x = -w/2 + .08 + pw/2 + i*(pw + .06);
-        g.add(rot(rbox(pw, .15, .42, fabric('#ffffff'), x, top - .01, bz + .34, .07), -.28), rot(rbox(pw*.62, .3, .1, fabric(i ? '#efe7da' : darker(c, .7)), x, top, bz + .54, .045), -.3));
+        g.add(rot(rbox(pw, .14, .4, fabric('#f5f1ea'), x, top - .01, bz + .32, .06), -.25), rot(rbox(pw*.55, .22, .09, fabric(i ? '#e8dfd0' : darker(c, .75)), x, top, bz + .5, .04), -.28));
       }
       break;
     }
     case 'sofa': case 'armchair': {
-      const fab = fabric(c), dk = fabric(darker(c, .88)), a = Math.min(.18, w*.14), n = f.type === 'armchair' ? 1 : (w > 2.2 ? 3 : 2), cw = (w - 2*a)/n, bd = Math.min(.2, d*.24), lh = .12, sd = d - bd - .02;
-      legs(g, w, d, lh, woodM('#3a3027'), .07, .018);
-      g.add(rbox(w, .16, d, dk, 0, lh, 0, .03), rbox(w, .73, bd, dk, 0, lh, bz + bd/2, .06));
-      [-1, 1].forEach(s => g.add(rbox(a, .5, d, dk, s*(w/2 - a/2), lh, 0, .07)));
+      const fab = fabric(c), dk = fabric(darker(c, .9)), a = Math.min(.14, w*.11), n = f.type === 'armchair' ? 1 : (w > 2.2 ? 3 : 2), cw = (w - 2*a)/n, bd = Math.min(.16, d*.2), lh = .1, sd = d - bd - .02, backH = .52;
+      legs(g, w, d, lh, woodM('#6b5340'), .055, .014);
+      g.add(rbox(w, .14, d, dk, 0, lh, 0, .02), rbox(w, backH, bd, dk, 0, lh, bz + bd/2, .04));
+      [-1, 1].forEach(s => g.add(rbox(a, .38, d, dk, s*(w/2 - a/2), lh, 0, .05)));
       for (let i = 0; i < n; i++){
         const x = -w/2 + a + cw/2 + i*cw;
-        g.add(rbox(cw - .012, .15, sd, fab, x, lh + .16, bz + bd + sd/2, .055), rot(rbox(cw - .03, .44, .16, fab, x, lh + .3, bz + bd + .08, .07), -.16));
+        g.add(rbox(cw - .01, .14, sd, fab, x, lh + .14, bz + bd + sd/2, .045), rot(rbox(cw - .025, .32, .12, fab, x, lh + .26, bz + bd + .06, .05), -.12));
       }
-      if (n > 1) [-1, 1].forEach(s => g.add(rot(rbox(.42, .42, .12, fabric(s < 0 ? '#ece5d8' : darker(c, .7)), s*(w/2 - a - .26), lh + .32, bz + bd + .22, .06), -.3, s*-.25)));
-      else g.add(rot(rbox(.4, .26, .1, fabric('#ece5d8'), 0, lh + .33, bz + bd + .2, .05), -.25));
+      if (n > 1) [-1, 1].forEach(s => g.add(rot(rbox(.36, .36, .1, fabric(s < 0 ? '#f5f1ea' : darker(c, .75)), s*(w/2 - a - .22), lh + .28, bz + bd + .18, .05), -.25, s*-.2)));
+      else g.add(rot(rbox(.38, .28, .1, fabric('#f5f1ea'), 0, lh + .3, bz + bd + .16, .045), -.22));
       break;
     }
     case 'cornersofa': {
@@ -2057,12 +2079,13 @@ function buildFurniture(f){
         fronts(g, -w/2, .08, w, h - .1, fz, n, 1, cm, 'bar', 1.05);
         g.add(box(w, .02, d - .02, darker(c, .9), 0, h - .02, -.01));
       } else if (f.type === 'shoecab'){
-        const h = 1.0, y0 = .16, n = Math.max(1, Math.round(w/.45));
-        g.add(box(w, h - y0, d - .02, cm, 0, y0, -.01), box(w - .04, .01, .03, glowMat('#fff7e6', '#ffe9c4', .8), 0, y0 - .01, fz - .06));   // 悬空 + 底部灯带
-        fronts(g, -w/2, y0, w, h - y0, fz, n, 1, cm, 'edge');
-        g.add(rbox(w + .01, .025, d, woodM(darker(c, .8)), 0, h, 0, .006));
-        g.add(rbox(.22, .015, .14, woodM('#6b543f'), -w*.25, h + .025, 0, .006));
-        vase(g, w*.28, h + .025, -.03, .05, .2, '#d8cfc2', R);
+        // 宋式玄关柜：落地带踢脚、平直木作、无灯带
+        const h = 1.0, y0 = .06, n = Math.max(1, Math.round(w/.45)), wm = woodM(c);
+        g.add(box(w - .02, .05, d - .06, '#6b5340', 0, 0, -.02), box(w, h - y0, d - .02, wm, 0, y0, -.01));
+        fronts(g, -w/2, y0, w, h - y0 - .02, fz, n, 1, wm, 'edge');
+        g.add(rbox(w + .01, .022, d, woodM(darker(c, .82)), 0, h, 0, .005));
+        g.add(rbox(.2, .012, .12, woodM('#6b5340'), -w*.22, h + .02, 0, .004));
+        vase(g, w*.26, h + .02, -.02, .045, .18, '#7a8f8a', R);
       } else {
         const h = .85, n = Math.max(1, Math.round(w/.5));
         legs(g, w, d, .1, woodM('#3a3027'), .05, .016);
@@ -2345,10 +2368,12 @@ function buildFurniture(f){
       break;
     }
     case 'floorlamp': {
-      const r = Math.min(w, d)/2, lm = mat(c, {roughness:.35, metalness:.5});
-      g.add(lathe([[0, 0], [r*.55, 0], [r*.58, .012], [r*.5, .03], [.02, .035]], lm, 0, 0, 0, 40), rod([0, .03, 0], [0, 1.36, 0], .011, lm));
-      g.add(lathe([[r*.85, 0], [r*.55, .36]], glowMat('#f6ecd9', '#ffdca0', .45), 0, 1.22, 0, 48), blob(.035, .035, .035, glowMat('#fff', '#ffe2b0', 1.2), 0, 1.36, 0, 12));
-      g.add(ring(r*.85, .004, lm, 0, 1.22, 0), ring(r*.55, .004, lm, 0, 1.58, 0));
+      // 纸罩落地灯：细木杆 + 暖白纸罩
+      const r = Math.min(w, d)/2, pole = woodM(c || '#6b5340'), paper = glowMat('#f5f1ea', '#ffe9c4', .55);
+      g.add(cyl(r*.42, r*.42, .02, pole, 0, 0, 0, 28), rod([0, .02, 0], [0, 1.28, 0], .012, pole));
+      g.add(lathe([[r*.7, 0], [r*.78, .08], [r*.55, .42], [r*.22, .5]], paper, 0, 1.18, 0, 40));
+      g.add(ring(r*.7, .005, pole, 0, 1.18, 0), ring(r*.22, .005, pole, 0, 1.68, 0));
+      g.add(blob(.03, .03, .03, glowMat('#fff8ec', '#ffd9a0', 1.1), 0, 1.42, 0, 12));
       break;
     }
     case 'island': {
@@ -2498,42 +2523,38 @@ function buildFurniture(f){
       break;
     }
     case 'ottoman': {
-      const lh = .1;
-      legs(g, w, d, lh, woodM('#5a4a3b'), .06, .014);
-      g.add(rbox(w, .14, d, fabric(darker(c, .88)), 0, lh, 0, .03));
-      g.add(rbox(w - .04, .1, d - .04, fabric(c), 0, lh + .12, 0, .04));
+      const lh = .08;
+      legs(g, w, d, lh, woodM('#6b5340'), .05, .012);
+      g.add(rbox(w, .18, d, fabric(darker(c, .9)), 0, lh, 0, .04));
+      g.add(rbox(w - .03, .14, d - .03, fabric(c), 0, lh + .16, 0, .05));
       break;
     }
     case 'gamingdesk': {
-      const top = .74, bm = blackMetal(), tm = mat(c, {roughness:.4, metalness:.12});
-      g.add(rbox(w, .028, d, tm, 0, top, 0, .006));
+      // 克制木作书桌外观（保留双屏区，去掉电竞灯效）
+      const top = .74, wm = woodM(c), leg = woodM('#6b5340');
+      g.add(rbox(w, .028, d, wm, 0, top, 0, .006));
       [-1, 1].forEach(s => {
         const x = s*(w/2 - .05);
-        g.add(box(.032, top, .032, bm, x, 0, d/2 - .05), box(.032, top, .032, bm, x, 0, bz + .05), box(.032, .028, d - .1, bm, x, .06, 0));
+        g.add(box(.04, top, .04, leg, x, 0, d/2 - .05), box(.04, top, .04, leg, x, 0, bz + .05), box(.04, .03, d - .1, leg, x, .05, 0));
       });
-      const tw = Math.min(.22, w*.16), td = Math.min(.46, d*.72), tx = w/2 - tw/2 - .05;
-      g.add(rbox(tw, .48, td, mat('#17191c', {roughness:.45}), tx, 0, .02, .008));
-      g.add(box(tw*.62, .2, .006, mat('#101214', {emissive:'#3d8bfd', emissiveIntensity:.55}), tx, .14, .02 + td/2));
-      const zoneL = -w/2 + .08, zoneR = tx - tw/2 - .06, mw = Math.max(.16, Math.min(.42, (zoneR - zoneL - .04)/2));
-      [zoneL + mw/2, zoneR - mw/2].forEach((x, i) => {
-        g.add(rbox(mw, .26, .016, '#141416', x, top + .02, bz + .05, .004));
-        g.add(box(mw - .016, .22, .002, screenMat(i ? '#241848' : '#163028'), x, top + .04, bz + .059));
+      const tw = Math.min(.22, w*.16), td = Math.min(.4, d*.65), tx = w/2 - tw/2 - .05;
+      g.add(rbox(tw, .42, td, wm, tx, 0, .02, .006));
+      fronts(g, tx - tw/2 + .01, .08, tw - .02, .34, .02 + td/2 - .01, 1, 1, wm, 'edge');
+      const zoneL = -w/2 + .08, zoneR = tx - tw/2 - .06, mw = Math.max(.16, Math.min(.4, (zoneR - zoneL - .04)/2));
+      [zoneL + mw/2, zoneR - mw/2].forEach((x) => {
+        g.add(rbox(mw, .24, .014, woodM('#6b5340'), x, top + .02, bz + .05, .003));
+        g.add(box(mw - .014, .2, .002, screenMat('#27405c'), x, top + .04, bz + .058));
       });
-      g.add(rbox(Math.min(.42, w*.32), .01, .14, '#222326', -w*.06, top, d*.1, .003));
+      g.add(rbox(Math.min(.4, w*.3), .01, .12, woodM('#efe6d8'), -w*.05, top, d*.08, .003));
       break;
     }
     case 'gamingchair': {
-      const r = Math.min(w, d)*.42, bm = mat('#2b2b2d', {roughness:.45}), fab = fabric(c), dk = fabric(darker(c, .72));
-      for (let k = 0; k < 5; k++){
-        const a = k*Math.PI*2/5, tx = Math.sin(a)*r*.9, tz = Math.cos(a)*r*.9;
-        g.add(rod([0, .08, 0], [tx, .045, tz], .016, bm, .012, 10), cyl(.02, .02, .022, '#111', tx, .012, tz, 12));
-      }
-      g.add(cyl(.035, .04, .16, bm, 0, .08, 0, 16), rbox(.16, .04, .16, bm, 0, .28, .02, .008));
-      g.add(rbox(w*.7, .07, d*.62, fab, 0, .4, .05, .03));
-      [-1, 1].forEach(s => g.add(rbox(.07, .14, d*.48, dk, s*(w*.3), .44, .06, .02)));
-      g.add(rot(rbox(w*.58, .62, .07, fab, 0, .72, bz + .14, .03), -.22));
-      g.add(rot(rbox(w*.32, .1, .05, dk, 0, 1.12, bz + .06, .02), -.22));
-      [-1, 1].forEach(s => g.add(box(.03, .16, .03, bm, s*w*.36, .46, .02), rbox(.07, .025, d*.32, bm, s*w*.38, .62, .03, .008)));
+      const fab = fabric(c), dk = fabric(darker(c, .88)), lw = woodM('#6b5340'), lh = .1;
+      legs(g, w*.85, d*.85, lh, lw, .05, .012);
+      g.add(rbox(w*.72, .08, d*.62, fab, 0, lh + .02, .04, .03));
+      [-1, 1].forEach(s => g.add(rbox(.06, .12, d*.5, dk, s*(w*.28), lh + .06, .04, .02)));
+      g.add(rot(rbox(w*.58, .48, .07, fab, 0, lh + .28, bz + .16, .03), -.18));
+      g.add(rot(rbox(w*.3, .08, .05, fabric('#f5f1ea'), 0, lh + .55, bz + .08, .02), -.18));
       break;
     }
     case 'hood': {
@@ -2660,6 +2681,47 @@ function buildFurniture(f){
       for (let j = 1; j < rows; j++) g.add(box(gw - .04, .012, gt * .7, dark, 0, hLow + gh * j / rows, 0));
       // 顶面收口
       g.add(rbox(w, .02, th * .45, dark, 0, hTop, 0, .003));
+      break;
+    }
+    case 'longcase': {
+      // 条案：薄案面、细腿、克制无堆砌
+      const top = .78, tm = woodM(c), leg = woodM('#6b5340');
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) =>
+        g.add(rod([a * (w/2 - .04), 0, b * (d/2 - .03)], [a * (w/2 - .05), top - .03, b * (d/2 - .04)], .01, leg, .016)));
+      g.add(box(w - .16, .04, .02, leg, 0, .22, 0));
+      g.add(rbox(w, .028, d, tm, 0, top - .028, 0, .004));
+      g.add(rbox(w + .02, .012, d + .01, woodM(darker(c, .85)), 0, top, 0, .003));
+      vase(g, w * .28, top, 0, .04, .16, '#7a8f8a', R, false);
+      g.add(rbox(.18, .01, .12, woodM('#6b5340'), -w * .22, top, .02, .003));
+      break;
+    }
+    case 'thickrug': {
+      [[w, d, .018, c, 0], [w - .14, d - .14, .004, darker(c, .88), .016], [w - .28, d - .28, .003, lighter(c, .08), .019]].forEach(([a, b, h, cc, y]) => {
+        const r = box(a, h, b, mat(cc, {roughness: 1}), 0, y + .002); r.castShadow = false; g.add(r);
+      });
+      break;
+    }
+    case 'floorcushion': {
+      const r = Math.min(w, d) / 2, fab = fabric(c);
+      g.add(cyl(r * .95, r * .92, .1, fabric(darker(c, .9)), 0, .02, 0, 36));
+      g.add(cyl(r * .88, r * .88, .08, fab, 0, .1, 0, 36));
+      g.add(cyl(r * .55, r * .55, .02, fabric('#f5f1ea'), 0, .175, 0, 28));
+      break;
+    }
+    case 'openshelf': {
+      const h = 1.2, t = .022, ns = 4, wm = woodM(c), dark = woodM('#6b5340');
+      g.add(box(t, h, d, dark, -w/2 + t/2), box(t, h, d, dark, w/2 - t/2));
+      g.add(box(w, t, d, dark, 0, 0, 0), box(w, t, d, dark, 0, h - t, 0));
+      for (let i = 1; i < ns; i++) g.add(box(w - 2 * t, t, d - .01, wm, 0, i * (h / ns), .005));
+      vase(g, -w * .2, h / ns + t, 0, .035, .12, '#7a8f8a', R, false);
+      g.add(box(.12, .02, .08, woodM('#efe6d8'), w * .18, 2 * h / ns + t, 0));
+      break;
+    }
+    case 'bench': {
+      const lh = .32, fab = fabric(c), lw = woodM('#6b5340');
+      legs(g, w, d, lh, lw, .05, .012);
+      g.add(rbox(w, .06, d, woodM('#a8845c'), 0, lh, 0, .008));
+      g.add(rbox(w - .02, .1, d - .02, fab, 0, lh + .05, 0, .035));
       break;
     }
     default: g.add(box(w, .8, d, c));
