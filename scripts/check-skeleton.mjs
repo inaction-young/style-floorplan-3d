@@ -16,8 +16,9 @@ function mustInclude(re, msg) {
 
 mustInclude(/四室两厅两卫 · 143/, '中文顶栏');
 mustInclude(/4BR 2LR 2BA · 143/, '英文顶栏');
-mustInclude(/const STORE = 'huxing-design-143-v3'/, 'STORE key');
-mustInclude(/function defaultFurniture\(\)\s*\{\s*return\s*\[\s*\];?\s*\}/, 'defaultFurniture 为空');
+mustInclude(/const STORE = 'huxing-design-143-v52-elder-cab-depth'/, 'STORE key');
+mustInclude(/function defaultFurniture\(\)\s*\{[\s\S]*?F\('foyertall'/, 'defaultFurniture 保留玄关柜组');
+mustInclude(/function defaultFurniture\(\)\s*\{[\s\S]*?\n\}/, 'defaultFurniture 可定位');
 mustInclude(/text x="2625"[^>]*>\$\{tr\('入户'/, '入户标识在西（镜像后）');
 mustInclude(/text x="800"[^>]*text-anchor="end"[^>]*>\$\{tr\('步梯间'/, '步梯间标识在西（镜像后）');
 mustInclude(/camera\.position\.set\(wx\(2625\)/, '漫游起点对准镜像后入户');
